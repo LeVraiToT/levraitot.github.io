@@ -1,25 +1,40 @@
-# FM_discret
+# Flow Matching discret
 
-## Getting Started
+Une introduction interactive au **Discrete Flow Matching (DFM)**, une méthode de génération de données dans des espaces discrets. Le site explique comment relier une distribution source à une distribution cible au moyen d’une chaîne de Markov en temps continu (CTMC), puis illustre les chemins de probabilité, leur factorisation, l’apprentissage des taux de saut et la génération par masquage.
 
-Open `index.html` in your web browser and start editing `sketch.js`.
+La page comprend des animations interactives et des vidéos. Elle est écrite en HTML, CSS et JavaScript, et utilise [p5.js](https://p5js.org/) pour les visualisations.
 
-## Running Locally
+## Consulter le site
 
-For projects with media files, use a local server:
+Ouvrez `index.html` dans un navigateur récent. Pour un lancement local plus fiable, démarrez un serveur HTTP depuis ce dossier :
 
 ```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js
-npx http-server
-
-# Using VS Code Live Server extension
-# Right-click index.html -> "Open with Live Server"
+python3 -m http.server 8000
 ```
 
-## Resources
+Puis ouvrez [http://localhost:8000](http://localhost:8000). Vous pouvez aussi utiliser l’extension Live Server de VS Code.
 
-- [p5.js 2.0](https://beta.p5js.org/)
-- [p5.js Reference](https://p5js.org/reference/)
+La bibliothèque p5.js est chargée depuis jsDelivr ; une connexion Internet est donc nécessaire pour afficher les animations. Les vidéos, elles, sont fournies dans le dossier `assets/`.
+
+## Structure
+
+```text
+.
+├── index.html       # contenu de la page et équations
+├── css/style.css    # styles et mise en page
+├── js/              # visualisations et contrôles interactifs
+└── assets/          # vidéos et bibliographie
+```
+
+Les références scientifiques sont également disponibles dans [`assets/DFM.bib`](assets/DFM.bib). Les animations vidéo intégrées à la page sont `DiscreteFlowMatching.mp4` et `Generation.mp4`.
+
+## Modifier le projet
+
+- Modifiez `index.html` pour le texte, les équations et la structure des sections.
+- Modifiez `css/style.css` pour l’apparence de la page.
+- Modifiez les fichiers de `js/` pour les animations interactives.
+- Remplacez ou ajoutez les médias dans `assets/`, en mettant à jour leurs références dans le HTML.
+
+## Références
+
+La bibliographie figure à la fin de la page. Elle comprend notamment *Discrete Flow Matching* (Gat et al., 2024) et *Generative Flows on Discrete State-Spaces* (Campbell et al., 2024).
