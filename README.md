@@ -6,7 +6,9 @@ La page comprend des animations interactives et des vidéos. Elle est écrite en
 
 ## Consulter le site
 
-Ouvrez `index.html` dans un navigateur récent. Pour un lancement local plus fiable, démarrez un serveur HTTP depuis ce dossier :
+Le site est publié à l’adresse **[levraitot.github.io](https://levraitot.github.io)**. Ouvrez simplement ce lien dans votre navigateur.
+
+Pour consulter une version locale ou travailler sur le projet, démarrez un serveur HTTP depuis ce dossier :
 
 ```bash
 python3 -m http.server 8000
