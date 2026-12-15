@@ -1,308 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flow Matching Discret</title>
-    <meta name="description" content="Introduction interactive au Flow Matching discret : chemins de probabilités, CTMC et génération d'états discrets.">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Profil et projets de Le Vraitot.">
+  <title>LeVraiToT Accueil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f6;
+      --surface: #fff;
+      --text: #252521;
+      --muted: #77766f;
+      --border: #e8e6df;
+      --accent: #c76b4b;
+      --accent-light: #f5e9e2;
+      --font-main: 'DM Sans', sans-serif;
+      --font-display: 'Playfair Display', serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.8 var(--font-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(860px, calc(100% - 48px)); margin: 0 auto; padding: 50px 0 64px; }
+    .eyebrow { margin-bottom: 17px; color: var(--accent); font: 11px var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { max-width: 750px; margin: 0 0 25px; font: 400 clamp(42px, 7vw, 68px)/1.12 var(--font-display); letter-spacing: -2px; }
+    .intro { max-width: 600px; margin-bottom: 0; color: var(--muted); font-size: 17px; }
+    h2 { margin: 0 0 25px; font: 400 clamp(32px, 5vw, 46px)/1.2 var(--font-display); letter-spacing: -1px; }
+    section { padding: 55px 0; border-bottom: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      display: block;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .25s ease, transform .2s ease;
+    }
+    .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
+    .card p { margin: 0; color: #55544f; }
+    .card span { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 13px; font-weight: 600; }
+    footer { padding-top: 24px; color: var(--muted); font: 12px var(--font-mono); }
+    a { color: inherit; transition: color .25s ease; }
+    a:hover { color: var(--accent); }
+    ::selection { background: var(--accent-light); color: var(--text); }
+  </style>
 </head>
 <body>
-    <header class="container">
-        <h1>Flow Matching Discret<br></h1>
-        <p class="header-description">Une introduction aux principes des modèles génératifs sur des espaces discrets au travers du Flow Matching Discret (DFM) : construction d'un chemin entre une loi source et une loi cible, apprentissage de la dynamique de sauts, et génération de nouveaux échantillons.</p>
-        <nav class="main-nav" aria-label="Navigation principale">
-            <a href="#introduction">Introduction</a><a href="#ctmc">CTMC</a><a href="#theory">Chemin de probabilité</a><a href="#factorisation">Factorisation</a><a href="#learning">Apprentissage</a><a href="#masquage">Masquage</a><a href="#generation">Génération</a><a href="#references">Références</a>
-        </nav>
-    </header>
+  <main>
+    <p class="eyebrow">Profil</p>
+    <h1>LeVraiToT</h1>
+    <p class="intro">Bienvenue sur mon site. Vous trouverez ici une présentation de mes projets et des pages que je partage.</p>
 
-    <main class="container">
-        <section id="introduction">
-            <span class="section-label">01 / Introduction</span>
-            <h2>Relier deux distributions discrètes</h2>
-            <p>En génération, on veut transformer une loi simple, facile à échantillonner, en une loi cible qui décrit les données. En espace continu, le Flow Matching apprend un champ de vecteurs qui transporte les points. Pour des tokens, des catégories ou des images binaires, les états ne se moyennent pas naturellement.</p>
-            <p>Le DFM construit plutôt une chaîne de Markov en temps continu (CTMC) où chaque état est un élément de l'ensemble discret, puis apprend les taux de saut qui régissent la dynamique de la CTMC.</p>
-            
-        </section>
+    <section aria-labelledby="projets">
+      <h2 id="projets">Pages et projets</h2>
+      <div class="grid">
+        <a class="card" href="FM_discret/index.html">
+          <h3>Flow Matching discret</h3>
+          <p>Une introduction interactive aux modèles génératifs sur des espaces discrets.</p>
+          <span>Découvrir le projet →</span>
+        </a>
+      </div>
+    </section>
 
-        <section id="ctmc">
-            <span class="section-label">02 / Dynamique</span>
-            <h2>Chaîne de Markov en temps continu (CTMC)</h2>
-            <p>Une CTMC est définie par un ensemble d'états <math><mi>E</mi></math> dénombrable, un taux de saut <math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo lspace="0.2222em" rspace="0.2222em">:</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>×</mo><msup><mi>E</mi><mn class="tml-med-pad">2</mn></msup><mo stretchy="false">→</mo><mi>ℝ</mi></mrow></math> et une distribution initiale <math><mrow><msub><mi>μ</mi><mn>0</mn></msub><mo>∈</mo><mi class="mathcal">𝒫</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>E</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Ces éléments sont reliés par la probabilité de passage entre 2 états :</p>
-            <div class="math-block" id="noyau_transi">
-                (Noyau de transition) : <math><mrow><mi>∀</mi><mi>t</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo separator="true">,</mo><mi>h</mi><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo><msup><mi>E</mi><mn class="tml-med-pad">2</mn></msup><mo lspace="0.2222em" rspace="0.2222em">:</mo><mspace width="1em"></mspace><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><mi>y</mi><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow><mo>=</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>h</mi><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-                <br> (Distribution initiale) :
-                <math><mrow><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-            </div>
-            <ul class="parameter-list">
-                <li>Pour<math><mrow><mi>y</mi><mo>≠</mo><mi>x</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow></math> le taux de saut est positif.</li>
-                <li><math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>E</mi></mrow></msub><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>, la somme des taux de saut sortants d'un état est nulle.</li>
-            </ul>
-
-            <div class="card">
-                <span class="card-title">Simplification</span>
-                <p>Dans la suite nous ne définirons et n'exprimerons le taux de saut que pour les états différents, de même pour les affichages nous ne prenons pas la peine de dessiner les taux négatifs (qui bouclent sur le même état). Les taux négatifs sont calculables à tout moment en sommant les taux positifs sortant d'un état.</p>
-            </div>
-
-            <h3>Voir une CTMC en action</h3>
-            <p>Dans cette petite chaîne à trois états, le système attend un temps aléatoire avant chaque saut. Le taux total sortant d'un état fixe la durée moyenne d'attente ; les taux individuels déterminent vers quel état le saut se produit. Le graphe du bas trace l'état occupé au fil du temps : chaque segment vertical correspond à un saut.</p>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 01</span><span class="figure-title">Trajectoire d'une chaîne de Markov en temps continu</span></div>
-                <div id="ctmc-sketch" class="p5-container"></div>
-                <figcaption>Les flèches indiquent les transitions possibles et leur taux. Le cercle coloré montre l'état courant ; le graphe en escalier retrace les sauts au fil du temps.</figcaption>
-                <div class="controls">
-                    <button id="ctmc-pause" type="button" aria-pressed="false">Pause</button>
-                    <button id="ctmc-reset" type="button">Recommencer</button>
-                </div>
-            </figure>
-            <h3>Équation de Kolmogorov</h3>
-            <p>La loi marginale évolue selon l'équation analogue à l'équation de continuité dans le domaine discret :</p>
-            <div class="math-block">
-                Loi marginale : <math><mrow><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>E</mi></mrow></msub><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mi>|</mi><msub><mi>X</mi><mn>0</mn></msub><mo>=</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-                <br>
-                Equation de Kolmogorov : <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>y</mi><mo>∈</mo><mi>E</mi></mrow></msub><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-            </div>
-            <p>On peut dire que la probabilité d'être à l'état <math><mi>x</mi></math> au temps <math><mi>t</mi></math> évolue en fonction de la probabilité d'être dans un état <math><mi>y</mi></math> puis de sauter en <math><mi>x</mi></math>.</p>
-            <p>Pour deux états A et B, la probabilité de A augmente avec les sauts entrants depuis B et diminue avec les sauts sortants vers B. Les flèches montrent ces flux ; le graphe suit les probabilités au cours du temps.</p>
-            <div class="math-block"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 02</span><span class="figure-title">Flux et évolution des probabilités</span></div>
-                <div id="kolmogorov-sketch" class="p5-container"></div>
-                <figcaption>La pente de μ(A) est égale au flux entrant moins le flux sortant.</figcaption>
-                <div class="controls">
-                    <button id="kolmogorov-pause" type="button" aria-pressed="false">Pause</button>
-                    <button id="kolmogorov-reset" type="button">Recommencer</button>
-                </div>
-            </figure>
-            <h3>Probabilité marginale générée par un taux de saut</h3>
-            <p>
-                On dit qu'un taux de saut <math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> génère <math><mrow><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> si ils vérifient l'équation de Kolmogorv. De plus le <a href=#noyau_transi>noyau de transition</a> définie par ce taux de saut a pour marginale <math><mrow><msub><mi>μ</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.
-            </p>
-        </section>
-
-        <section id="theory">
-            <span class="section-label">03 / Chemin de probabilité</span>
-            <h2>Un chemin dans l'espace des lois</h2>
-            <h3>Comprendre le transport de la distribution</h3>
-            <p>Soit une distribution cible discrète <math><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>∈</mo><mrow><mi class="mathcal">𝒫</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi class="mathcal">𝒮</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mrow></math>, on se donne un espace d'états <math><mrow><mi>E</mi><mo>⊇</mo><mi class="mathcal">𝒮</mi></mrow></math> et une distribution source <math><mrow><msub><mi>μ</mi><mn>0</mn></msub><mo>∈</mo><mi class="mathcal">𝒫</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>E</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. On cherche alors à trouver un taux de transition qui génère un chemin de probabilité dont la distribution initiale est notre distribution source et où la distribution terminale est la distribution cible.</p>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 03</span><span class="figure-title">De la loi uniforme à une loi concentrée</span></div>
-                <div id="path-sketch" class="p5-container"></div>
-                <figcaption>Au départ, chaque état porte une probabilité de 1/8. Les sauts transfèrent progressivement cette masse vers les trois états support de la distribution cible ; à t = 1, la loi courante rejoint la loi cible.</figcaption>
-                <div class="controls">
-                    <button id="path-pause" type="button" aria-pressed="false">Pause</button>
-                    <button id="path-reset" type="button">Recommencer</button>
-                </div>
-            </figure>
-
-            <h3>Chemin conditionnel</h3>
-            <p>Le taux de saut qui génère le chemin de probabilité entre la distribution source et cible est intraitable, cependant s'il on réduit la distribution cible à un Dirac sur une seule de nos données, on pourra alors obtenir une expression du taux de saut conditionnel <math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> qui génère le chemin de probabilité de la distribution source à la valeur <math><msub><mi>x</mi><mn>1</mn></msub></math> : <math><mrow><msub><mi>μ</mi><mrow><mi>t</mi><mi>|</mi><mn>1</mn></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p>
-
-            <p>L'interpolation linéaire entre la distribution source et un Dirac est la forme la plus simple de chemin de probabilité conditionnel.</p>
-
-            <div class="math-block"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>μ</mi><mrow><mi>t</mi><mi>|</mi><mn>1</mn></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>μ</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>t</mi><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
-
-            <div class="card">
-                <span class="card-title">Intuition du taux de saut générant l'interpolation linéaire</span>
-                <p>Intuitivement pour que la distribution source se retrouve entièrement à l'état <math><msub><mi>x</mi><mn>1</mn></msub></math> au temps <math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math>, il suffit d'avoir seulement des taux de saut positifs dans la direction de <math><msub><mi>x</mi><mn>1</mn></msub></math> et d'augmenter leur amplitude pour qu'il ne reste rien en dehors de <math><msub><mi>x</mi><mn>1</mn></msub></math> à <math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math>.</p>
-            </div>
-
-            <p>On démontre ainsi que le taux de saut permettant de générer le chemin de probabilité conditionnel a pour expression :</p>
-
-            <div class="math-block"><math display="block" class="tml-display" style="display:block math;"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math></div>
-
-            <h3>Visualiser le taux conditionnel</h3>
-            <p>On fixe la cible x₁ = C. Depuis chacun des autres états, le seul taux positif pointe vers C et vaut <math><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></math>.</p>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 04</span><span class="figure-title">Saut conditionné par l'état cible x₁</span></div>
-                <div id="conditional-rate-sketch" class="p5-container"></div>
-            </figure>
-        </section>
-
-        <section id="factorisation">
-            <span class="section-label">04 / Espaces de grande dimension</span>
-            <h2>Factoriser les sauts</h2>
-            <p>Un état composé de nombreuses coordonnées (e.g. une séquence de tokens) possède un espace combinatoire immense. L'idée est alors de décomposer les états sur chacune de leurs dimensions et d'utiliser un taux de saut factorisé, i.e. une dynamique par dimension. Un taux de saut qui génère le chemin de probabilité peut alors être obtenu par la formule : </p>
-
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>x</mi><menclose notation="top" class="tml-overline tml-sml-pad"><mi>i</mi></menclose></msup><mo separator="true">,</mo><msup><mi>y</mi><menclose notation="top" class="tml-overline tml-sml-pad"><mi>i</mi></menclose></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-                <br> Avec <math><menclose notation="top" class="tml-overline"><mi>i</mi></menclose></math> les dimensions différentes de <math><mi>i</mi></math> et les taux de saut conditionnels factorisés : <br><br>
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mo separator="true">,</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-            </div>
-            
-            <div class="card">
-                <span class="card-title">Exemple de factorisation</span>
-                <p>
-                    Soit <math><mrow><mi>E</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>A</mi><mi>A</mi><mo separator="true">,</mo><mi>A</mi><mi>B</mi><mo separator="true">,</mo><mi>B</mi><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> un ensemble de séquence de longueur 2 avec 2 lettres. Nous allons considérer par dimension les états <math><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math> et que l'état sur lequel on conditionne et le <math><mrow><mi>B</mi><mi>B</mi></mrow></math> puis reconstruire un taux de saut qui génère le chemin conditionnel <math><msub><mi>μ</mi><mrow><mi>t</mi><mi>|</mi><mn>1</mn></mrow></msub></math> via la formule. Dans notre petit exemple <math><mrow><mi>i</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> et la formule se réduit à :
-                    <br><br>
-                    <math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mn class="tml-sml-pad">1</mn></msup><mo separator="true">,</mo><msup><mi>x</mi><mn class="tml-sml-pad">1</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">0</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mn class="tml-sml-pad">0</mn></msup><mo separator="true">,</mo><msup><mi>x</mi><mn class="tml-sml-pad">0</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mn class="tml-sml-pad">0</mn></msup><mo separator="true">,</mo><msup><mi>x</mi><mn class="tml-sml-pad">0</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mn class="tml-sml-pad">1</mn></msup><mo separator="true">,</mo><msup><mi>x</mi><mn class="tml-sml-pad">1</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-                    <br>
-                    Ainsi le taux de saut entre les états complets sera :
-                    <ul class="parameter-list">
-                        <li><math><mrow><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">0</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math></li>
-                        <li><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>A</mi><mo separator="true">,</mo><mi>A</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></li>
-                        <li><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">0</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></li>
-                        <li><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo separator="true">,</mo><mi>B</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">0</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></li>
-                        <li><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msubsup><mi>v</mi><mi>t</mi><mn class="tml-sml-pad">1</mn></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo separator="true">,</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></li>
-                        <li><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo separator="true">,</mo><mi>B</mi><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></li>
-                    </ul>
-                </p>
-
-                <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 05</span><span class="figure-title">Décomposition et comparaison des taux</span></div>
-                    <div id="factorization-sketch" class="p5-container"></div>
-                    <figcaption>Bleu : A → B sur la première lettre. Rouge : A → B sur la deuxième. La troisième CTMC somme ces taux ; la quatrième autorise les sauts directs vers BB.</figcaption>
-                </figure>
-
-                <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 06</span><span class="figure-title">Chemin de probabilité conditionnels des deux CTMC depuis la loi uniforme</span></div>
-                    <div id="factorization-path-sketch" class="p5-container"></div>
-                    <figcaption>Bleu : CTMC factorisée. Vert : CTMC sans factorisation. Chaque barre est la probabilité d'un état ; les deux lois partent de 1/4 par état et convergent vers BB.</figcaption>
-                    <div class="controls">
-                        <button id="factorization-path-pause" type="button" aria-pressed="false">Pause</button>
-                        <button id="factorization-path-reset" type="button">Recommencer</button>
-                    </div>
-                </figure>
-            </div>
-        </section>
-
-        <section id="learning">
-            <span class="section-label">05 / Apprentissage</span>
-            <h2>Apprendre par régression</h2>
-            <p>La vitesse marginale peut être exprimée comme une moyenne des vitesses conditionnelles, pondérée par la distribution a posteriori des données cibles compatibles avec l'état courant :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac><mrow><munder><mo movablelimits="false">∑</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup></munder></mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mo separator="true">,</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-            </div>
-            <p>Cette expression se simplifie par :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-            </div>
-            <h3>Exemple à trois états : cibles B et C</h3>
-            <p>Prenons μ₀ uniforme sur A, B, C ; et une  cible μ₁ inconnue mais dont le support est B et C. Les deux CTMC conditionnelles n'autorisent que des sauts vers leur cible, chacun au taux <math><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></math>. La troisième chaîne moyenne ces taux avec <math><mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mi>|</mi><msub><mi>x</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 07</span><span class="figure-title">Taux conditionnels et taux marginaux</span></div>
-                <div id="marginal-ctmc-sketch" class="p5-container"></div>
-                <figcaption>À gauche et au centre : taux conditionnels sachant X₁=B ou X₁=C. À droite : taux marginaux, obtenus en pondérant chaque taux par la postérieure de la cible sachant l'état courant.</figcaption>
-            </figure>
-                        
-            <h3>Algorithme d’apprentissage du DFM</h3>
-            
-            <p>Sans connaître la distribution des données, il n'est pas possible d'exprimer <math><mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mi>|</mi><msub><mi>x</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. C'est pourquoi on implémente un modèle qui vise à apprendre cette postérieure. On peut déduire une fonction de perte qui dirigera l'apprentissage de la postérieure :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi class="mathcal">ℒ</mi><mtext>DFM</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><msub><mi>𝔼</mi><mrow><mi>t</mi><mo separator="true">,</mo><msub><mi>X</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>X</mi><mi>t</mi></msub></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>X</mi><mn>1</mn><mi class="tml-med-pad">i</mi></msubsup><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math>
-            </div>
-            <p>Le réseau apprend à retrouver la donnée cible à partir d'un état intermédiaire et du temps. À chaque itération, on construit un état intermédiaire du chemin conditionnel, puis on ajuste le réseau par une perte de classification (entropie croisée).</p>
-            <p><strong>Entrées :</strong> données cibles, loi source μ₀, modèle de postérieure <math><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup></math>.</p>
-            
-            <pre><code>Initialiser les paramètres θ
-Répéter :
-    Tirer <math><msub><mi>x</mi><mn>1</mn></msub></math> une donnée cible 
-    Tirer <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>∼</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow></math>
-    Tirer <math><mrow><mi>t</mi><mo>∼</mo><mtext>Uniforme</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-    Pour chaque dimension i :
-        Tirer <math><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>∼</mo><mtext>Bernoulli</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-        Construire l'interpolation : <math><mrow><msubsup><mi>x</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mo>=</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup></mrow></math> si <math><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow></math>, sinon <math><msubsup><mi>x</mi><mn>0</mn><mi class="tml-sml-pad">i</mi></msubsup></math>
-    Calculer la perte : 
-    <math><mrow><mi class="mathcal">ℒ</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><msubsup><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></msubsup><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mi>|</mi><msub><mi>x</mi><mi>t</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-    Mettre à jour θ avec la perte
-Jusqu’à convergence</code></pre>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 08</span><span class="figure-title">Animation de l’apprentissage DFM</span></div>
-                <video class="blog-video" controls loop muted preload="metadata" playsinline aria-label="Animation de l’apprentissage du Flow Matching discret">
-                    <source src="assets/DiscreteFlowMatching.mp4" type="video/mp4">
-                    Votre navigateur ne peut pas lire cette vidéo MP4.
-                </video>
-            </figure>
-        </section>
-
-        <section id="masquage">
-            <span class="section-label">06 / Méthode de masquage</span>
-            <h2>Du masque à l'état cible</h2>
-            <p>Il est aussi possible de travailler avec une distribution initiale déterministe de type "masque". C'est à dire que l'on choisit d'ajouter un nouvel état MASK duquel nous partirons.</p>
-            <h3>Chemin de probabilité depuis l’état masqué</h3>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 10</span><span class="figure-title">Évolution de la loi depuis MASK</span></div>
-                <div id="mask-path-sketch" class="p5-container"></div>
-                <figcaption>À t = 0, μ₀(MASK)=1. La masse décroît sur MASK et se répartit sur les trois états du support terminal ; à t = 1, la loi courante rejoint μ₁.</figcaption>
-                <div class="controls">
-                    <button id="mask-path-pause" type="button" aria-pressed="false">Pause</button>
-                    <button id="mask-path-reset" type="button">Recommencer</button>
-                </div>
-            </figure>
-            <h3>Interpolation linéaire de masques</h3>
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 11</span><span class="figure-title">Interpolation de masques</span></div>
-                <div id="interpolation-six-sketch" class="p5-container"></div>
-                <div class="control-group">
-                    <label for="interpolation-six-time">Temps t : <span id="interpolation-six-time-value">0.00</span></label>
-                    <input type="range" id="interpolation-six-time" min="0" max="1" step="0.01" value="0">
-                </div>
-                <button id="interpolation-six-resample" type="button">Tirer une nouvelle paire</button>
-            </figure>
-            <h3>Expression du taux de saut conditionnel factorisé</h3>
-            <p>Dans le cas masqué, les sauts conditionnels factorisé ne se font que de l'état masqué à l'état cible, d'où :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msubsup><mi>x</mi><mn>1</mn><mi class="tml-sml-pad">i</mi></msubsup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-            </div>
-            <p>Le taux de saut marginale factorisé est alors :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-            </div>
-            <div class="card">
-                <span class="card-title">Différence avec le cas uniforme</span>
-                <p>On remarque qu'ici il n'y a pas de flux entre les états non masqués, les taux ne sont positifs que pour aller de l'état masque vers la cible. Ainsi lors de la génération, une particule ne sautera qu'une unique fois vers son état finale.</p>
-            </div>
-        </section>
-
-        <section id="generation">
-            <span class="section-label">07 / Génération</span>
-            <h2>Simuler la dynamique apprise</h2>
-            <h3>Comment générer une nouvelle données ?</h3>
-            <p>Pour générer une donnée nous passons simplement par le noyau de transition de la CTMC définie au tout début en utilisant notre postérieure apprisé :</p>
-            <div class="math-block">
-                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>v</mi><mi>t</mi><mi class="tml-sml-pad">i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mi>i</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-            </div>
-            <p><strong>Entrées :</strong> postérieure apprise <math><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup></math>, nombre de pas N.</p>
-            <pre><code>Pour k = 0, ..., N-1 :
-    <math><mrow><mi>t</mi><mo>=</mo><mfrac><mi>k</mi><mi>N</mi></mfrac></mrow></math> ; <math><mrow><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac></mrow></math> ; <math><mrow><mi>α</mi><mo>=</mo><mfrac><mi>h</mi><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
-    Tirer <math><mrow><mi>x</mi><mo>∼</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow></math>
-    Pour chaque dimension i :
-        Calculer la postérieure pour chaque état <math><mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
-        Tirer <math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo>∼</mo><mtext>Cat</mtext><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mo separator="true">,</mo><msup><mi>x</mi><mi class="tml-sml-pad">i</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>α</mi><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math>
-Retourner x comme nouvelle donnée</code></pre>
-
-            <figure class="figure-container">
-                <div class="figure-header"><span class="figure-number">FIGURE 09</span><span class="figure-title">Animation de la génération DFM</span></div>
-                <video class="blog-video" controls loop muted preload="metadata" playsinline aria-label="Animation de la génération du Flow Matching discret">
-                    <source src="assets/Generation.mp4" type="video/mp4">
-                    Votre navigateur ne peut pas lire cette vidéo MP4.
-                </video>
-            </figure>
-        </section>
-
-        <section id="references">
-            <span class="section-label">09 / Références</span>
-            <h2>Bibliographie</h2>
-            <ol class="references-list">
-                <li>Campbell, A. et al. (2024). <cite><a href="https://arxiv.org/abs/2402.04997" target="_blank" rel="noreferrer">Generative Flows on Discrete State-Spaces: Enabling Multimodal Flows with Applications to Protein Co-Design.</a></cite></li>
-                <li>Gat, I. et al. (2024). <cite><a href="https://arxiv.org/abs/2407.15595" target="_blank" rel="noreferrer">Discrete Flow Matching.</a></cite> arXiv:2407.15595.</li>
-                <li>Holderrieth, P. et al. (2025). <cite><a href="https://arxiv.org/abs/2410.20587" target="_blank" rel="noreferrer">Generator Matching: Generative modeling with arbitrary Markov processes.</a></cite> arXiv:2410.20587.</li>
-                <li>Lipman, Y. et al. (2024). <cite><a href="https://arxiv.org/abs/2412.06264" target="_blank" rel="noreferrer">Flow Matching Guide and Code.</a></cite> arXiv:2412.06264.</li>
-                <li>Luo, C. et al. (2025). <cite><a href="https://openreview.net/forum?id=eCftYujQkK" target="_blank" rel="noreferrer">SimGFM: Simplifying Discrete Flow Matching for Graph Generation.</a></cite></li>
-            </ol>
-        </section>
-    </main>
-    <footer><div class="container"><p>Flow Matching discret - Principes</p><p>Visualisation réalisée avec <a href="https://p5js.org/" target="_blank" rel="noreferrer">p5.js</a> et <a href="https://www.manim.community/" target="_blank" rel="noreferrer">Manim</a></p></div></footer>
-    <script src="js/ctmc.js"></script>
-    <script src="js/kolmogorov.js"></script>
-    <script src="js/path.js"></script>
-    <script src="js/conditional-rate.js"></script>
-    <script src="js/factorization.js"></script>
-    <script src="js/factorization-path.js"></script>
-    <script src="js/marginal-ctmc.js"></script>
-    <script src="js/mask-path.js"></script>
-    <script src="js/interpolation-six.js"></script>
-    <script src="js/video-autoplay.js"></script>
+    <footer>
+      <a href="https://levraitot.github.io">Accueil</a>
+    </footer>
+  </main>
 </body>
 </html>
