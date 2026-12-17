@@ -313,6 +313,29 @@ select {
   line-height: 2;
 }
 
+@font-face {
+  font-family: "Latin Modern Math";
+  src: url("https://cdn.jsdelivr.net/npm/latin-modern-math@1.0.0/latinmodern-math.woff2") format("woff2");
+}
+
+math {
+  font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math;
+  font-size: 1.15em;      /* les polices math paraissent un peu petites */
+}
+
+math[display="block"] {
+  display: block math;    /* équivalent de \[ ... \] */
+  margin: 1em 0;
+  text-align: center;
+}
+
+math {
+  math-style: normal;        /* "compact" pour les fractions en ligne */
+  math-depth: auto-add;
+}
+
+math[display="block"] { overflow-x: auto; }  /* équations longues sur mobile */
+
 /* CODE BLOCKS */
 
 pre {

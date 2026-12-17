@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph DFM</title>
+    <meta name="description" content="Application du Flow Matching Discret à la génération de graphes">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+</head>
+<body>
+    <header class="container">
+        <h1>Flow Matching Discret pour la génération de graphes<br></h1>
+        <p class="header-description">Une application du Flow Matching Discret (DFM) pour la génération de graphes. Définition des états, paramétrage de la dynamique et résultats experimentaux.</p>
+        <figure class="figure-container">
+            <div class="figure-header"><span class="figure-number">ANIMATION</span><span class="figure-title">Génération de graphes avec le DFM</span></div>
+            <video class="blog-video" controls loop muted preload="metadata" playsinline aria-label="Animation Manim de génération de graphes">
+                <source src="assets/GraphGeneration.mp4" type="video/mp4">
+                Votre navigateur ne peut pas lire cette vidéo MP4.
+            </video>
+        </figure>
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="#introduction">Introduction</a><a href="#references">Références</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="introduction">
+            <span class="section-label">01 / Introduction</span>
+            <h2>Une application du DFM</h2>
+            <p>Pour comprendre concrètement les principes du DFM, nous proposons une application à la génération de graphes. Le DFM est particulièrement intéressant dans ce domaine car les graphes sont des objets discrets par définition. De nombreux outils de génération de graphes se reposent sur du Flow Matching Continu mais cela implique de résoudre un problème relaxé sur un espace continu qui est ensuite projeté sur l'espace discret. Le DFM permet de travailler de bout en bout sur l'espace discret !</p>
+        </section>
+
+        <section id="definition">
+            <span class="section-label">02 / Définitions</span>
+            <h2>Définitions de l'espace</h2>
+            <p>
+                Pour commencer il nous faut définir l'espace d'états des graphes non orienté contenant au plus <math><msub><mi>N</mi><mtext>max</mtext></msub></math> sommets. La matrice d'adjacence permet de définir les connections d'un graphe contenant <math><mi>n</mi></math> sommets. On pose donc <math><mrow><mi>A</mi><mo>∈</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math> une matrice de taille <math><mi>n</mi></math> binaire symétrique telle que :
+            </p>
+            <div class="math-block">
+                <math><mrow><mi>∀</mi><mi>i</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mi>∀</mi><mi>j</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mspace width="0.2778em"></mspace><mo lspace="0.2222em" rspace="0.2222em">:</mo></mrow></math>
+                <math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>A</mi><mrow class="tml-lrg-pad"><mi>i</mi><mi>j</mi></mrow></msup><mo>=</mo><mn>1</mn><mrow><mtext> si les sommets </mtext><mi>i</mi><mtext> et </mtext><mi>j</mi><mtext> sont connectés</mtext></mrow></mrow></math>
+            </div>
+            La matrice étant symétrique de diagonale nulle (connection sur un unique sommet interdite), elle est complétement définie par sa parte triangulaire supérieure stricte donc il est possible de réduire <math><mi>A</mi></math> qui contient <math><msup><mi>n</mi><mn>2</mn></msup></math> termes à <math><mrow><mi>X</mi><mo>=</mo><mtext>triu</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> sa partie triangulaire supérieure stricte qui ne contient que <math><mfrac><mrow><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mn>2</mn></mfrac></math> termes.
+            <br> La définition du noyau de transition entre deux état du graphe est alors définie par :
+            <div class="math-block">
+                <math display="block" class="tml-display" style="display:block math;"><mrow><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><mi>y</mi><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow><mo>=</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>h</mi><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
+            </div>
+        </section>
+
+        <section id="references">
+            <span class="section-label">09 / Références</span>
+            <h2>Bibliographie</h2>
+            <ol class="references-list">
+                <li>Campbell, A. et al. (2024). <cite><a href="https://arxiv.org/abs/2402.04997" target="_blank" rel="noreferrer">Generative Flows on Discrete State-Spaces: Enabling Multimodal Flows with Applications to Protein Co-Design.</a></cite></li>
+                <li>Gat, I. et al. (2024). <cite><a href="https://arxiv.org/abs/2407.15595" target="_blank" rel="noreferrer">Discrete Flow Matching.</a></cite> arXiv:2407.15595.</li>
+                <li>Holderrieth, P. et al. (2025). <cite><a href="https://arxiv.org/abs/2410.20587" target="_blank" rel="noreferrer">Generator Matching: Generative modeling with arbitrary Markov processes.</a></cite> arXiv:2410.20587.</li>
+                <li>Lipman, Y. et al. (2024). <cite><a href="https://arxiv.org/abs/2412.06264" target="_blank" rel="noreferrer">Flow Matching Guide and Code.</a></cite> arXiv:2412.06264.</li>
+                <li>Luo, C. et al. (2025). <cite><a href="https://openreview.net/forum?id=eCftYujQkK" target="_blank" rel="noreferrer">SimGFM: Simplifying Discrete Flow Matching for Graph Generation.</a></cite></li>
+            </ol>
+        </section>
+    </main>
+    <footer><div class="container">
+        <p>Flow Matching discret - Principes</p>
+        <p>Visualisation réalisée avec <a href="https://p5js.org/" target="_blank" rel="noreferrer">p5.js</a> et <a href="https://www.manim.community/" target="_blank" rel="noreferrer">Manim</a></p>
+        <p><a href="https://levraitot.github.io">Accueil</a></p>
+    </div></footer>
+    <script src="js/video-autoplay.js"></script>
+</body>
+</html>
