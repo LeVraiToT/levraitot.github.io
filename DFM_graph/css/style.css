@@ -592,6 +592,13 @@ section {
     border-radius: 6px;
 }
 
+.result-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
 .controls-panel {
     padding: 25px;
     background: #f1f0eb;

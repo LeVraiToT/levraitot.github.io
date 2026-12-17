@@ -20,7 +20,7 @@
             </video>
         </figure>
         <nav class="main-nav" aria-label="Navigation principale">
-            <a href="#introduction">Introduction</a><a href="#definition">Représentation</a><a href="#interpolation">Chemin conditionnel</a><a href="#learning">Apprentissage</a><a href="#generation">Génération</a><a href="#references">Références</a><a href="#animation-generation">Animation finale</a>
+            <a href="#introduction">Introduction</a><a href="#definition">Représentation</a><a href="#interpolation">Chemin conditionnel</a><a href="#learning">Apprentissage</a><a href="#generation">Génération</a><a href="#experimentation">Experiences</a><a href="#references">Références</a>
         </nav>
     </header>
 
@@ -132,6 +132,25 @@
             </figure>
         </section>
 
+        <section id="experimentation">
+            <span class="section-label">06 / Résulats experimentaux</span>
+            <h2>Génération de graphes planaires</h2>
+            <p>
+                Nous allons à présent mettre en pratique la génération de graphe par DFM, pour ceci nous utiliserons comme un dataset synthétique de graphes planaires contenant au plus 10 sommets. Un graphe planaire peut être dessiné sans qu'aucune des arêtes ne se croisent.
+            </p>
+            <figure class="figure-container">
+                <div class="figure-header"><span class="figure-number">FIGURE 04</span><span class="figure-title">Exemples de graphes planaires de tailles différentes</span></div>
+                <div id="planar-graphs-sketch" class="p5-container" role="img" aria-label="Cinq graphes planaires de 4, 5, 6, 7 et 9 sommets"></div>
+                <figcaption>Cinq exemples planaires ayant respectivement 4, 5, 6, 7 et 9 sommets.</figcaption>
+            </figure>
+            <h3>Résultats</h3>
+            <figure class="figure-container">
+                <div class="figure-header"><span class="figure-number">FIGURE 05</span><span class="figure-title">Résultats expérimentaux</span></div>
+                <img class="result-image" src="assets/PLANAR_200_10.svg" alt="Figure des résultats expérimentaux PLANAR_200_10">
+                <figcaption>Visualisation des métriques sur un dataset de 200 graphes planaires avec <math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>10</mn></mrow></math>.</figcaption>
+            </figure>
+        </section>
+
         <section id="references">
             <span class="section-label">06 / Références</span>
             <h2>Bibliographie</h2>
@@ -146,12 +165,13 @@
 
     </main>
     <footer><div class="container">
-        <p>Flow Matching discret - Principes</p>
+        <p>DFM - Application à la génération de graphe</p>
         <p>Visualisation réalisée avec <a href="https://p5js.org/" target="_blank" rel="noreferrer">p5.js</a> et <a href="https://www.manim.community/" target="_blank" rel="noreferrer">Manim</a></p>
         <p><a href="https://levraitot.github.io">Accueil</a></p>
     </div></footer>
     <script src="js/graph-padding.js"></script>
     <script src="js/graph-interpolation.js"></script>
+    <script src="js/planar-graphs.js"></script>
     <script src="js/video-autoplay.js"></script>
 </body>
 </html>
