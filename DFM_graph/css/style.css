@@ -336,6 +336,8 @@ math {
 
 math[display="block"] { overflow-x: auto; }  /* équations longues sur mobile */
 
+math mtd { text-align: left; }
+
 /* CODE BLOCKS */
 
 pre {

@@ -20,7 +20,7 @@
             </video>
         </figure>
         <nav class="main-nav" aria-label="Navigation principale">
-            <a href="#introduction">Introduction</a><a href="#references">Références</a>
+            <a href="#introduction">Introduction</a><a href="#definition">Représentation</a><a href="#interpolation">Chemin conditionnel</a><a href="#learning">Apprentissage</a><a href="#generation">Génération</a><a href="#references">Références</a>
         </nav>
     </header>
 
@@ -46,10 +46,102 @@
             <div class="math-block">
                 <math display="block" class="tml-display" style="display:block math;"><mrow><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><mi>y</mi><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow><mo>=</mo><mi>δ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>h</mi><msub><mi>v</mi><mi>t</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>
             </div>
+            En supposant l'indépendance des transitions sur chacune des dimensions, le noyau peut être factorisé :
+            <div calss="math-block">
+                <math display="block" class="tml-display" style="display:block math;"><mrow><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><mi>y</mi><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow><mo>=</mo><mrow><munderover><mo movablelimits="false">∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></munderover></mrow><mi>ℙ</mi><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><msubsup><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow><mi class="tml-med-pad">i</mi></msubsup><mo>=</mo><msup><mi>y</mi><mi class="tml-sml-pad">i</mi></msup><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="true">}</mo></mrow></mrow></math>
+            </div>
+            <div class="card">
+                <span class="card-title">Génération du nombre de sommets</span>
+                <p>
+                    Les définitions s'appliquent à des graphes contenant un nombre fixe de sommets <math><mi>n</mi></math>, pour pouvoir généraliser à une génération de graphes contenant au plus <math><msub><mi>N</mi><mtext>max</mtext></msub></math> sommets, on peut choisir de tirer un nombre de sommets <math><mi>n</mi></math> à priori à partir de la distribution empirique du nombre de sommets du dataset puis d'utiliser les définitions énnoncées.
+                </p>
+            </div>
+        </section>
+
+        <section id="interpolation">
+            <span class="section-label">03 / Chemin conditionnel</span>
+            <h2>Relier un graphe de bruit à un graphe cible</h2>
+            <p>Pour un nombre de sommets <math><mi>n</mi></math> fixé, chaque coordonnée de <math><mi>X</mi></math> représente une arête possible. Le bruit initial <math><msub><mi>X</mi><mn>0</mn></msub></math> et le graphe cible <math><msub><mi>X</mi><mn>1</mn></msub></math> ont donc la même taille. Le chemin conditionnel conserve la valeur du bruit jusqu’à ce que l’arête soit révélée, puis prend la valeur du graphe cible :</p>
+            <div class="math-block">
+                <math display="block" class="tml-display" style="display:block math;"><mrow><msubsup><mi>X</mi><mi>t</mi><mi class="tml-med-pad">i</mi></msubsup><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><msubsup><mi>X</mi><mn>1</mn><mi class="tml-med-pad">i</mi></msubsup><mtext> avec probabilité </mtext><mi>t</mi></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><msubsup><mi>X</mi><mn>0</mn><mi class="tml-med-pad">i</mi></msubsup><mtext> avec probabilité </mtext><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true"></mo></mrow></mrow></math>
+            </div>
+            <p>À gauche, le graphe évolue depuis le bruit initial vers la cible affichée à droite.</p>
+            <figure class="figure-container">
+                <div class="figure-header"><span class="figure-number">FIGURE 02</span><span class="figure-title">Du bruit au graphe cible</span></div>
+                <div id="graph-interpolation-sketch" class="p5-container" role="img" aria-label="À gauche, un graphe évolue du bruit vers la cible affichée à droite"></div>
+                <div class="controls learning-controls">
+                    <button id="graph-interpolation-play" type="button" aria-pressed="false">Pause</button>
+                    <button id="graph-interpolation-reset" type="button">Nouveau bruit</button>
+                    <label for="graph-interpolation-time">Temps <math><mi>t</mi></math> : <output id="graph-interpolation-time-value">0,00</output>
+                        <input id="graph-interpolation-time" type="range" min="0" max="1" step="0.01" value="0">
+                    </label>
+                </div>
+            </figure>
+            <div class="card">
+                <span class="card-title">Taille variable</span>
+                <p>
+                    L'interpolation se fait entre 2 graphes contenant le même nombre de sommets, ceci permet d'interpoler sur chacune des arêtes indépendamment, c'est pourquoi nous avions décidé de tirer le nombre de sommet du graphe au préalable.
+                </p>
+            </div>
+        </section>
+
+        <section id="learning">
+            <span class="section-label">04 / Apprentissage</span>
+            <h2>Prédire les arêtes cibles</h2>
+            <p>
+                Le réseau reçoit le graphe intermédiaire <math><msub><mi>X</mi><mi>t</mi></msub></math> et le temps <math><mi>t</mi></math>.
+                Cependant, les graphes peuvent être de tailles variables (<math><mrow><mi>n</mi><mo>≤</mo><msub><mi>N</mi><mtext>max</mtext></msub></mrow></math>), on opère donc une opération de <math><mn>0</mn></math>-padding sur <math><msub><mi>X</mi><mi>t</mi></msub></math> pour que notre modèle prenne en entrée <math><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>∈</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>N</mi><mtext>max</mtext></msub><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></msup></mrow></math> la taille maximale :
+            </p>
+            <div class="math-block">
+                <math><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow></math><br>
+                <math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>5</mn></mrow></math><br>
+                <math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>1</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mrow></mrow></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo stretchy="false">⟶</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math>
+
+                <figure class="figure-container">
+                    <div class="figure-header"><span class="figure-number">FIGURE 03</span><span class="figure-title">Le graphe avant et après le 0-padding</span></div>
+                    <div id="graph-padding-sketch" class="p5-container" role="img" aria-label="Le graphe à trois sommets et le même graphe complété à cinq sommets avec les sommets quatre et cinq isolés"></div>
+                </figure>
+            </div>
+            <p>
+                On définit aussi un masque qui permet de n'évaluer la loss que sur les arêtes valides, c'est à dire les arêtes dont les sommets sont dans le graphe de taille <math><mi>n</mi></math>. 
+            </p>
+            <div class="math-block">
+                <math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>5</mn></mrow></math><br>
+                <math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mspace width="1em"></mspace><msub><mi>E</mi><mn>3</mn></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mspace width="1em"></mspace><msub><mi>E</mi><mn>4</mn></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math>
+
+            </div>
+            <p>
+                Le réseau prédit la postérieure <math><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup></math>, qui représente la probabilité que l'arête <math><mi>i</mi></math> soit présente ou absente au temps <math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math> sachant l'état du graphe au temps <math><mi>t</mi></math>. La perte qui dirige l'apprentissage de cette postérieure est une cross entropy, on utilise le masque pour ne pas mesurer la loss sur les arêtes fictives/ajoutées via le padding.
+            </p>
+            <div class="math-block">
+                <math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi class="mathcal">ℒ</mi><mtext>DFM</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><msub><mi>𝔼</mi><mrow><mi>t</mi><mo separator="true">,</mo><msub><mi>X</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>X</mi><mi>t</mi></msub></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><msub><mi>E</mi><mi>n</mi></msub><mo>×</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mi>|</mi><mi>t</mi></mrow><mrow><mi>θ</mi><mo separator="true">,</mo><mi>i</mi></mrow></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>X</mi><mn>1</mn><mi class="tml-med-pad">i</mi></msubsup><mi>|</mi><msub><mi>X</mi><mi>t</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math>
+            </div>
+            <h3>Deux choix pour le bruit initial</h3>
+            <p>Avec un bruit uniforme, chaque arête valide commence par 0 ou 1 avec la même probabilité. Le notebook explore aussi un bruit marginal : pour chaque paire de sommets, la probabilité initiale d’une arête est estimée dans les graphes d’entraînement où cette paire est valide :</p>
+            <div class="math-block">
+                <math display="block"><mrow><msub><mi>q</mi><mi>e</mi></msub><mo>=</mo><mfrac><mrow><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msub><mi mathvariant="bold">1</mi><mrow><mi>e</mi><mtext> valide dans </mtext><mi>G</mi><mi>k</mi></mrow></msub><msub><mi>X</mi><mi>k</mi></msub><mo>(</mo><mi>e</mi><mo>)</mo></mrow><mrow><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msub><mi mathvariant="bold">1</mi><mrow><mi>e</mi><mtext> valide dans </mtext><mi>G</mi><mi>k</mi></mrow></msub></mrow></mfrac></mrow></math>
+            </div>
+            <p>On tire alors <math><msubsup><mi>X</mi><mn>0</mn><mi>e</mi></msubsup><mo>∼</mo><mtext>Bernoulli</mtext><mo>(</mo><msub><mi>q</mi><mi>e</mi></msub><mo>)</mo></math>. Ce choix conserve la fréquence moyenne observée de chaque arête. Dans cette variante, le notebook utilise le calendrier <math><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></math> pour accélérer la révélation en approchant de <math><mi>t</mi><mo>=</mo><mn>1</mn></math>.</p>
+        </section>
+
+        <section id="generation">
+            <span class="section-label">05 / Génération</span>
+            <h2>Échantillonner une nouvelle structure</h2>
+            <p>À l’inférence, on tire d’abord une taille <math><mi>n</mi></math> selon sa fréquence empirique, puis un graphe initial selon le bruit choisi. À chaque petit pas de temps, le réseau fournit pour chaque arête la probabilité de sa valeur cible. Le taux de saut associé est :</p>
+            <div class="math-block">
+                <math display="block"><mrow><msubsup><mi>v</mi><mi>t</mi><mi>e</mi></msubsup><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo>|</mo><msub><mi>X</mi><mi>t</mi></msub><mo>)</mo><mo>=</mo><mfrac><mrow><msubsup><mi>μ</mi><mrow><mn>1</mn><mo>|</mo><mi>t</mi></mrow><mi>e</mi></msubsup><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>|</mo><msub><mi>X</mi><mi>t</mi></msub><mo>)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow></mfrac></mrow></math>
+            </div>
+            <p>Une mise à jour discrète de pas <math><mi>h</mi></math> transforme cette vitesse en probabilité de transition, puis échantillonne la nouvelle valeur de chaque arête. Quand <math><mi>t</mi></math> approche 1, le dénominateur <math><mn>1</mn><mo>−</mo><mi>t</mi></math> augmente le taux de révélation ; le dernier pas est ajusté pour atteindre exactement 1.</p>
+            <h3>Contrôler les graphes générés</h3>
+            <p>Le notebook suit deux indicateurs sur des lots de graphes générés : la proportion de graphes planaires et la proportion absente du jeu d’entraînement (nouveauté). La planéité n’est pas imposée par la représentation ni par la perte : elle sert à évaluer les échantillons. La nouveauté est vérifiée en comparant chaque graphe aux graphes d’entraînement de même taille.</p>
+            <div class="card">
+                <span class="card-title">Lecture des résultats</span>
+                <p>Ces taux dépendent du modèle, du bruit initial et du tirage d’évaluation. Dans le notebook, chaque mesure porte sur 32 graphes générés ; elles illustrent le protocole d’évaluation et ne constituent pas une garantie de performance. Un graphe peut être nouveau tout en étant non planaire, ou planaire tout en reproduisant un exemple appris.</p>
+            </div>
         </section>
 
         <section id="references">
-            <span class="section-label">09 / Références</span>
+            <span class="section-label">06 / Références</span>
             <h2>Bibliographie</h2>
             <ol class="references-list">
                 <li>Campbell, A. et al. (2024). <cite><a href="https://arxiv.org/abs/2402.04997" target="_blank" rel="noreferrer">Generative Flows on Discrete State-Spaces: Enabling Multimodal Flows with Applications to Protein Co-Design.</a></cite></li>
@@ -65,6 +157,8 @@
         <p>Visualisation réalisée avec <a href="https://p5js.org/" target="_blank" rel="noreferrer">p5.js</a> et <a href="https://www.manim.community/" target="_blank" rel="noreferrer">Manim</a></p>
         <p><a href="https://levraitot.github.io">Accueil</a></p>
     </div></footer>
+    <script src="js/graph-padding.js"></script>
+    <script src="js/graph-interpolation.js"></script>
     <script src="js/video-autoplay.js"></script>
 </body>
 </html>
