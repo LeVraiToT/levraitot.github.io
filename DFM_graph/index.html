@@ -144,32 +144,51 @@
                 <figcaption>Cinq exemples planaires ayant respectivement 4, 5, 6, 7 et 9 sommets.</figcaption>
             </figure>
             <h3>Résultats</h3>
+            <p>
+                Pour analyser la qualité des générations obtenues, nous utilisons 2 métriques spécifiques :
+                <ul style="padding-left: 1.5em; list-style: disc;">
+                    <li>Le taux de graphes générés qui sont effectivement planaires (<span style="color:blue">bleu</span>).</li>
+                    <li>Le taux de graphes générés absents du dataset (<span style="color:orange">orange</span>).</li>
+                </ul>
+            </p>
             <div class="result-gallery">
                 <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 05</span><span class="figure-title">PLANAR_200_10</span></div>
+                    <div class="figure-header"><span class="figure-number">FIGURE 05</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>10</mn></mrow></math><br>dataset : <math><mn>200</mn></math> graphes</span></div>
                     <img class="result-image" src="assets/PLANAR_200_10.svg" alt="Résultats PLANAR_200_10">
                 </figure>
                 <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 06</span><span class="figure-title">PLANAR_200_20</span></div>
+                    <div class="figure-header"><span class="figure-number">FIGURE 06</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>20</mn></mrow></math><br>dataset : <math><mn>200</mn></math> graphes</span></div>
                     <img class="result-image" src="assets/PLANAR_200_20.svg" alt="Résultats PLANAR_200_20">
                 </figure>
                 <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 07</span><span class="figure-title">PLANAR_450_10</span></div>
-                    <img class="result-image" src="assets/PLANAR_450_10.svg" alt="Résultats PLANAR_450_10">
-                </figure>
-                <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 08</span><span class="figure-title">PLANAR_1000_10</span></div>
-                    <img class="result-image" src="assets/PLANAR_1000_10.svg" alt="Résultats PLANAR_1000_10">
-                </figure>
-                <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 09</span><span class="figure-title">PLANAR_1000_20</span></div>
+                    <div class="figure-header"><span class="figure-number">FIGURE 07</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>20</mn></mrow></math><br>dataset : <math><mn>1000</mn></math> graphes</span></div>
                     <img class="result-image" src="assets/PLANAR_1000_20.svg" alt="Résultats PLANAR_1000_20">
                 </figure>
                 <figure class="figure-container">
-                    <div class="figure-header"><span class="figure-number">FIGURE 10</span><span class="figure-title">PLANAR_2000_20</span></div>
+                    <div class="figure-header"><span class="figure-number">FIGURE 08</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>10</mn></mrow></math><br>dataset : <math><mn>1000</mn></math> graphes</span></div>
+                    <img class="result-image" src="assets/PLANAR_1000_10.svg" alt="Résultats PLANAR_1000_10">
+                </figure>
+            </div>
+            <p>
+                Ces 4 courbes ont été obtenues avec un réseau de neurones surparamétré, les couches cachées possédent beaucoup plus de neurones que les couches d'entrée et de sortie. De plus le dataset n'était pas très grand (pas plus de 1000 graphes). Ce que l'on observe reste cependant intéressant, le taux de graphes originaux générés décroît car le modèle surapprend tandis que le taux de graphes générés valides (planaires) croît. On remarque que ces 2 courbes se croisent tôt dans l'apprentissage et qu'il est donc difficile d'obtenir un modèle qui généralise bien (nouveaux graphes) tout en respectant la caractéristique du dataset, la planarité.
+            </p>
+            <div class="result-gallery">
+                <figure class="figure-container">
+                    <div class="figure-header"><span class="figure-number">FIGURE 09</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>10</mn></mrow></math><br>dataset : <math><mn>450</mn></math> graphes</span></div>
+                    <img class="result-image" src="assets/PLANAR_450_10.svg" alt="Résultats PLANAR_450_10">
+                </figure>
+                <figure class="figure-container">
+                    <div class="figure-header"><span class="figure-number">FIGURE 10</span><span class="figure-title"><math><mrow><msub><mi>N</mi><mtext>max</mtext></msub><mo>=</mo><mn>20</mn></mrow></math><br>dataset : <math><mn>2000</mn></math> graphes</span></div>
                     <img class="result-image" src="assets/PLANAR_2000_20.svg" alt="Résultats PLANAR_2000_20">
                 </figure>
             </div>
+            <p>
+                Ces 2 dernières courbes de résultats sont obtenues via un modèle paramétré en accord avec la taille de l'entrée. On observe déjà que le surapprentissage est beaucoup plus négligeable, la courbe des nouveaux graphes générés reste à un taux assez élevé. Tandis que la courbe du taux de graphes planaires croît toujours avec le nombre d'itérations, le modèle permet donc de générer des graphes planaires qui ne sont pas présent dans le dataset vu par l'apprentissage.
+            </p>
+            <figure class="figure-container">
+                <div class="figure-header"><span class="figure-number">FIGURE 11</span><span class="figure-title">Génération d'un graphe planaire</span></div>
+                <img class="result-image" src="assets/PLANAR_GEN_SLIDES.svg" alt="Figure de synthèse PLANAR_GEN_SLIDES sur la génération de graphes planaires">
+            </figure>
         </section>
 
         <section id="references">
